@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-tokyootakumotion-v1",
+  "ontologyApiName": "comJunkawasakiTokyootakumotion",
+  "ontologySha256": "0725d0bf22bfac711e42fdd222c2dfde93e194cb2607b1ebfd32ae2e4e0bff0a",
+  "ontologyMetadataSha256": "45aa410b8fa74687c5c82e9a9cd5a656f6e37f29eeb93e3ff55d77fa201da89d",
+  "sdkTreeSha256": "0974ba2c9a37f78bc38278ab9cd05446fde1093e4fa7fe386049e1c112d61374",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bf91a78ce50c05fdf173294c20c7b7915644ce70c63fba22f66faf89f3728e2f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "fbd5896bbbaad5e382c73683170ca4af401a826e8842beaa1d8e76f7656ec71c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4cb6ca2eb099b60179a8ba98426f8229a278d643dd3a06ac070803141ae5f1c2"
+    },
+    {
+      "path": "sdk/ontology/actions/activateMotionPanel.ts",
+      "sha256": "689bab8c8888968498e9ec69a13ecb1fdb3202f135d2c11c8e53e2debbc4c538"
+    },
+    {
+      "path": "sdk/ontology/actions/registerLeapEvent.ts",
+      "sha256": "a157e45da6c01d77cfdb6b7298cc8a535c9c22b495b2a5d7cc5981c2ce1032a2"
+    },
+    {
+      "path": "sdk/ontology/actions/reorderAppModule.ts",
+      "sha256": "0f6bfd56b1f6823e2fdf4bc1981e11196ea17db15b85e3fc5086ea414f9ff573"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleSocialChannel.ts",
+      "sha256": "4b0e7fc8ee5c6f31cdbbd79ca880445bb899be4fbb55a9457244dbbecd1c4766"
+    },
+    {
+      "path": "sdk/ontology/actions/updateVisualAsset.ts",
+      "sha256": "5f083ccc0394f2a3583d4439b089db2f56c85eb32bb4ff029c9b5ad9a8b44044"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "04fb6a88169f2d162ca74e3f7bc63558c585606338cf2583501f246ede96281d"
+    },
+    {
+      "path": "sdk/ontology/objects/AnimationEffect.ts",
+      "sha256": "aee89a9c6913844345650538047591a6cf1abef791a328f273d334b939b769bb"
+    },
+    {
+      "path": "sdk/ontology/objects/AppModule.ts",
+      "sha256": "00e970caa74cf41e351ef614787de866cf5c8b03e8c29c6278db6abd5227b4d0"
+    },
+    {
+      "path": "sdk/ontology/objects/LeapMotionEvent.ts",
+      "sha256": "3404dc9830c4ce67256c64670a86e1f9acba464d1e6ba1663cf2fe4bb3df7047"
+    },
+    {
+      "path": "sdk/ontology/objects/MotionPanel.ts",
+      "sha256": "f64b04d397603758762b64b4ce5c2c2f904bc9f2852e189f1a6a4baac06a6bbb"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "084b57a33356011ca5a8814d62b60acc092c0bcdeea655dc92d6e563d32f1590"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "798578addee231723459633fe1151e7b72cb86c0c491d020dfc935f8aa5be5e4"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialChannel.ts",
+      "sha256": "18e90409ce31613062e987be179e8f623d8e4ff3c82a357c4de9067c3d9e26c9"
+    },
+    {
+      "path": "sdk/ontology/objects/VisualAsset.ts",
+      "sha256": "59400d9cac115d99ba38f1fea7546b8a8ba94908bc3f480c4bee7fe15019d31d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

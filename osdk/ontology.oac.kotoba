@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/tokyootakumotion
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.tokyootakumotion.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/tokyootakumotion")
+  (:iri-base "https://itonami.cloud/ns/tokyootakumotion#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :tokyootakumotion/VisualAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tokyootakumotion/entityId)
+    (:required [:tokyootakumotion/entityId :tokyootakumotion/assetPath :tokyootakumotion/assetCategory :tokyootakumotion/fileFormat :tokyootakumotion/isAnimated :tokyootakumotion/lastModified])
+    (:invariant "A MotionPanel must have at least one AnimationEffect assigned before activation.")
+    (:meaning "Governs the state transitions of a MotionPanel from inactive to active and back."))
+
+  (class :tokyootakumotion/MotionPanel
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tokyootakumotion/entityId)
+    (:required [:tokyootakumotion/entityId :tokyootakumotion/panelId :tokyootakumotion/panelTitle :tokyootakumotion/animationType :tokyootakumotion/isActive :tokyootakumotion/zIndex])
+    (:invariant "gestureConfidence must be between 0.0 and 1.0, and eventTimestamp must not be in the future.")
+    (:meaning "Ensures that LeapMotionEvent records meet confidence and timing thresholds before triggering effects."))
+
+  (class :tokyootakumotion/AnimationEffect
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tokyootakumotion/entityId)
+    (:required [:tokyootakumotion/entityId :tokyootakumotion/effectName :tokyootakumotion/effectIcon :tokyootakumotion/durationMs :tokyootakumotion/isLooping :tokyootakumotion/createdDate])
+    (:invariant "assetPath must start with 'content/' and fileFormat must be one of png, jpg, gif, or svg.")
+    (:meaning "Validates that VisualAsset paths resolve to existing files and formats are supported."))
+
+  (class :tokyootakumotion/SocialChannel
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tokyootakumotion/entityId)
+    (:required [:tokyootakumotion/entityId :tokyootakumotion/channelName :tokyootakumotion/channelUrl :tokyootakumotion/channelIcon :tokyootakumotion/isEnabled :tokyootakumotion/lastSynced])
+    (:invariant "No two AppModules may share the same loadOrder value, and all values must be positive integers.")
+    (:meaning "Enforces that AppModule loadOrder values are unique and sequential within the application."))
+
+  (class :tokyootakumotion/LeapMotionEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tokyootakumotion/entityId)
+    (:required [:tokyootakumotion/entityId :tokyootakumotion/eventType :tokyootakumotion/gestureConfidence :tokyootakumotion/triggeredEffect :tokyootakumotion/isProcessed :tokyootakumotion/eventTimestamp])
+    (:invariant "channelUrl must be a valid HTTPS URL, and isEnabled cannot be true if lastSynced is null.")
+    (:meaning "Verifies that SocialChannel URLs are well-formed and accessible before enabling the channel."))
+
+  (class :tokyootakumotion/AppModule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tokyootakumotion/entityId)
+    (:required [:tokyootakumotion/entityId :tokyootakumotion/moduleName :tokyootakumotion/modulePath :tokyootakumotion/isExternalLib :tokyootakumotion/loadOrder :tokyootakumotion/lastUpdated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A JavaScript module or library used within the application runtime."))
+
+  (relation :tokyootakumotion/panelUsesEffect
+    (:from :tokyootakumotion/MotionPanel)
+    (:to :tokyootakumotion/AnimationEffect)
+    (:foreign-key :tokyootakumotion/entityId))
+
+  (relation :tokyootakumotion/effectTriggeredByEvent
+    (:from :tokyootakumotion/LeapMotionEvent)
+    (:to :tokyootakumotion/AnimationEffect)
+    (:foreign-key :tokyootakumotion/entityId))
+
+  (relation :tokyootakumotion/channelLinkedToPanel
+    (:from :tokyootakumotion/SocialChannel)
+    (:to :tokyootakumotion/MotionPanel)
+    (:foreign-key :tokyootakumotion/entityId))
+
+  (relation :tokyootakumotion/moduleSupportsPanel
+    (:from :tokyootakumotion/AppModule)
+    (:to :tokyootakumotion/MotionPanel)
+    (:foreign-key :tokyootakumotion/entityId))
+
+  (relation :tokyootakumotion/assetReferencedByEffect
+    (:from :tokyootakumotion/VisualAsset)
+    (:to :tokyootakumotion/AnimationEffect)
+    (:foreign-key :tokyootakumotion/entityId))
+
+  (cross-relation :tokyootakumotion/tokyootakumotionToRepositoryAnchor
+    (:from :tokyootakumotion/VisualAsset)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :tokyootakumotion/repositoryAnchorId))
+
+  (cross-relation :tokyootakumotion/tokyootakumotionToCanonicalParent
+    (:from :tokyootakumotion/VisualAsset)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :tokyootakumotion/canonicalTargetId))
+
+  (action :tokyootakumotion/activate-motion-panel
+    (:target :tokyootakumotion/MotionPanel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the isActive property to true and prepares the panel for rendering with its assigned animation effects."))
+
+  (action :tokyootakumotion/register-leap-event
+    (:target :tokyootakumotion/LeapMotionEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new motion event from the Leap Motion sensor and associates it with a triggered animation effect."))
+
+  (action :tokyootakumotion/toggle-social-channel
+    (:target :tokyootakumotion/SocialChannel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables or disables a social channel link based on the isEnabled property."))
+
+  (action :tokyootakumotion/update-visual-asset
+    (:target :tokyootakumotion/VisualAsset)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the file path, format, or animated status of a visual asset resource."))
+
+  (action :tokyootakumotion/reorder-app-module
+    (:target :tokyootakumotion/AppModule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adjusts the loadOrder of an application module to control initialization sequence."))
+
+)
